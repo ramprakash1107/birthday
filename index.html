@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>जन्मदिन मुबारक हो प्रीति ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+    <title>जन्मदिन मुबारक हो प्रीति 🎂❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -14,159 +14,167 @@
 
         body {
             font-family: 'Noto Sans Devanagari', sans-serif;
-            background: radial-gradient(circle at top, #2b091c 0%, #12030b 100%);
+            background: radial-gradient(circle at top, #360922 0%, #14030c 100%);
             color: #fff;
             min-height: 100vh;
             overflow-x: hidden;
             text-align: center;
+            position: relative;
         }
 
-        /* Background Stars */
+        /* Background Twinkling Stars */
         .stars {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none;
-            background-image: radial-gradient(2px 2px at 20px 30px, #ffd700, rgba(0,0,0,0)),
-                              radial-gradient(2px 2px at 40px 70px, #ff758c, rgba(0,0,0,0)),
-                              radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0));
+            background-image: radial-gradient(2px 2px at 25px 35px, #ffd700, transparent),
+                              radial-gradient(2px 2px at 60px 80px, #ff758c, transparent),
+                              radial-gradient(2px 2px at 110px 45px, #ffffff, transparent);
             background-repeat: repeat;
-            background-size: 200px 200px;
-            opacity: 0.4;
+            background-size: 220px 220px;
+            opacity: 0.45;
             z-index: 0;
         }
 
+        /* Top-Left Corner Photo (Ram) */
+        .corner-photo {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 6px 14px 6px 6px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(255, 215, 0, 0.5);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .corner-photo img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ff758c;
+        }
+
+        .corner-photo span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffd700;
+        }
+
         .container {
-            max-width: 800px;
+            max-width: 720px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 95px 20px 50px;
             position: relative;
             z-index: 2;
         }
 
-        /* Music Button */
-        .music-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: #fff;
-            padding: 10px 18px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 0.95rem;
-            z-index: 100;
-            transition: 0.3s;
-        }
-
-        .music-btn:hover {
-            background: #e91e63;
-        }
-
-        /* Header */
+        /* Stylish Hindi Heading */
         h1 {
-            font-family: 'Rozha One', serif;
-            font-size: 3.2rem;
-            background: linear-gradient(45deg, #ff758c, #ffd700, #ff7eb3);
+            font-family: 'Yatra One', cursive;
+            font-size: 3.1rem;
+            background: linear-gradient(90deg, #ff8a9e, #ffd700, #ff6b9d);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 10px;
             min-height: 75px;
+            text-shadow: 0 4px 20px rgba(255, 117, 140, 0.25);
         }
 
         .tagline {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: #f8bbd0;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
         }
 
-        /* Couple Main Photos */
-        .couple-section {
+        /* Center Spotlight Photo (Priti) */
+        .spotlight-wrapper {
             display: flex;
             justify-content: center;
-            align-items: center;
-            gap: 25px;
-            margin-bottom: 45px;
-            flex-wrap: wrap;
+            margin-bottom: 38px;
         }
 
-        .photo-card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            padding: 15px;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 117, 140, 0.4);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        .priti-card {
+            background: linear-gradient(145deg, rgba(255, 117, 140, 0.18), rgba(255, 215, 0, 0.1));
+            backdrop-filter: blur(14px);
+            padding: 18px;
+            border-radius: 28px;
+            border: 2px solid rgba(255, 215, 0, 0.55);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.4);
             transition: transform 0.4s ease;
         }
 
-        .photo-card:hover {
-            transform: translateY(-10px) scale(1.03);
-            border-color: #ffd700;
+        .priti-card:hover {
+            transform: scale(1.03);
         }
 
-        .photo-card img {
-            width: 180px;
-            height: 180px;
+        .priti-card img {
+            width: 240px;
+            height: 260px;
             object-fit: cover;
-            border-radius: 15px;
+            border-radius: 20px;
             border: 3px solid #ff758c;
+            display: block;
         }
 
-        .photo-title {
-            margin-top: 12px;
-            font-weight: 600;
-            font-size: 1.1rem;
+        .priti-name {
+            margin-top: 14px;
+            font-family: 'Rozha One', serif;
+            font-size: 1.65rem;
             color: #ffd700;
+            letter-spacing: 1px;
         }
 
-        .beating-heart {
-            font-size: 3rem;
-            animation: beat 1s infinite;
-        }
-
-        @keyframes beat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.3); }
-        }
-
-        /* Shayari & Message Box */
-        .glass-box {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 25px;
-            padding: 35px 25px;
-            margin-bottom: 40px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        /* Shayari & Wishes Box */
+        .wish-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 32px 24px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
         }
 
         .shayari {
-            font-size: 1.25rem;
-            line-height: 1.9;
+            font-size: 1.22rem;
+            line-height: 1.95;
             color: #ffe082;
-            font-style: italic;
+            font-weight: 600;
             margin-bottom: 20px;
         }
 
-        .love-letter {
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff758c, transparent);
+            margin: 0 auto 20px;
+        }
+
+        .message {
             font-size: 1.05rem;
-            line-height: 1.8;
-            color: #f3e5f5;
+            line-height: 1.85;
+            color: #fce4ec;
         }
 
         /* Interactive Cake Section */
-        .cake-section {
-            margin: 40px 0;
-            padding: 30px;
-            background: linear-gradient(145deg, rgba(233,30,99,0.2), rgba(255,193,7,0.1));
-            border-radius: 25px;
-            border: 1px dashed #ff758c;
+        .cake-box {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: rgba(233, 30, 99, 0.15);
+            border-radius: 22px;
+            border: 1px dashed rgba(255, 215, 0, 0.5);
         }
 
         .cake-emoji {
-            font-size: 5rem;
+            font-size: 4.5rem;
             cursor: pointer;
             display: inline-block;
             transition: transform 0.3s;
@@ -177,48 +185,19 @@
             transform: scale(1.15);
         }
 
-        .cake-instruction {
+        .cake-text {
             margin-top: 10px;
             font-size: 1rem;
             color: #ffd700;
         }
 
-        /* Memories Gallery */
-        .gallery-title {
-            font-family: 'Rozha One', serif;
-            font-size: 2rem;
-            color: #ff758c;
-            margin-bottom: 20px;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 40px;
-        }
-
-        .gallery-grid img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 15px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            transition: 0.3s;
-        }
-
-        .gallery-grid img:hover {
-            transform: scale(1.05);
-            border-color: #ff758c;
-        }
-
-        /* Surprise Button */
-        .surprise-btn {
+        /* Celebration Button */
+        .btn {
             background: linear-gradient(45deg, #e91e63, #ff9800);
-            color: white;
+            color: #fff;
             border: none;
-            padding: 16px 40px;
-            font-size: 1.2rem;
+            padding: 15px 38px;
+            font-size: 1.15rem;
             font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
@@ -227,41 +206,43 @@
             font-family: 'Noto Sans Devanagari', sans-serif;
         }
 
-        .surprise-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 15px 35px rgba(255, 152, 0, 0.6);
+        .btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 14px 30px rgba(255, 152, 0, 0.6);
         }
 
         #finalWish {
             display: none;
-            margin-top: 25px;
-            font-size: 1.8rem;
-            font-family: 'Rozha One', serif;
+            margin-top: 24px;
+            font-family: 'Yatra One', cursive;
+            font-size: 1.85rem;
             color: #ffd700;
-            animation: fadeIn 1s ease;
+            animation: fadeIn 0.8s ease;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Floating Elements */
+        /* Floating Particles */
         .particle {
             position: fixed;
             pointer-events: none;
             z-index: 999;
-            animation: rise 4s ease-out forwards;
+            animation: floatUp 4s ease-out forwards;
         }
 
-        @keyframes rise {
+        @keyframes floatUp {
             0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+            100% { transform: translateY(-105vh) scale(1.5); opacity: 0; }
         }
 
         @media (max-width: 500px) {
-            h1 { font-size: 2.3rem; }
-            .photo-card img { width: 140px; height: 140px; }
+            h1 { font-size: 2.35rem; }
+            .priti-card img { width: 210px; height: 230px; }
+            .corner-photo { top: 12px; left: 12px; padding: 5px 12px 5px 5px; }
+            .corner-photo img { width: 40px; height: 40px; }
         }
     </style>
 </head>
@@ -269,126 +250,87 @@
 
     <div class="stars"></div>
 
-    <!-- Background Music (Apne gaane ki file ka naam song.mp3 rakhein) -->
-    <audio id="bgMusic" loop>
-        <source src="song.mp3" type="audio/mpeg">
-    </audio>
-    <button class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵 गाना चलाएं</button>
+    <!-- Corner Photo (Ram) -->
+    <div class="corner-photo">
+        <img src="Ram.jpg.JPG" alt="Ram">
+        <span>Ram ❤️</span>
+    </div>
 
     <div class="container">
         <!-- Typing Title -->
         <h1 id="typingTitle"></h1>
-        <p class="tagline">मेरी दुनिया की सबसे खूबसूरत और खास इंसान के लिए ✨</p>
+        <p class="tagline">आज का दिन सिर्फ और सिर्फ तुम्हारे नाम ✨🎂</p>
 
-        <!-- Couple Photos -->
-        <div class="couple-section">
-            <div class="photo-card">
-                <!-- Apni photo ka naam my-photo.jpg rakhein -->
-                <img src="my-photo.jpg" alt="मेरी फोटो">
-                <div class="photo-title">तुम्हारा ❤️</div>
-            </div>
-
-            <div class="beating-heart">💖</div>
-
-            <div class="photo-card">
-                <!-- Priti ki photo ka naam priti.jpg rakhein -->
-                <img src="priti.jpg" alt="प्रीति">
-                <div class="photo-title">मेरी जान - प्रीति 👑</div>
+        <!-- Center Main Photo (Priti) -->
+        <div class="spotlight-wrapper">
+            <div class="priti-card">
+                <img src="priti.jpg.JPG" alt="Priti">
+                <div class="priti-name">प्रीति 👑✨</div>
             </div>
         </div>
 
-        <!-- Hindi Shayari & Message -->
-        <div class="glass-box">
+        <!-- Shayari & Wishes -->
+        <div class="wish-box">
             <div class="shayari">
-                "हर राह आसान हो, हर राह पर खुशियां हों,<br>
-                हर दिन खूबसूरत हो, ऐसा ही पूरा जीवन हो,<br>
-                यही हर दिन मेरी दुआ हो,<br>
-                ऐसा ही तुम्हारा हर जन्मदिन हो!" 🌹
+                "चाँद से भी प्यारी मुस्कान है तुम्हारी,<br>
+                फूलों से भी खूबसूरत पहचान है तुम्हारी,<br>
+                हर खुशी कदम चूमे आज के दिन,<br>
+                सदा यूं ही खिलती रहे ज़िंदगी तुम्हारी!" 🌹
             </div>
-            <div class="love-letter">
-                प्यारी <strong>प्रीति</strong>,<br><br>
-                तुम्हारे आने से मेरी ज़िंदगी में बहार आ गई है। तुम्हारी एक मुस्कान मेरे सारे ग़म भुला देती है। आज तुम्हारे जन्मदिन पर मैं भगवान से बस यही प्रार्थना करता हूँ कि तुम्हें दुनिया की हर खुशी मिले और हम हमेशा ऐसे ही साथ रहें। जन्मदिन की ढेर सारी शुभकामनाएं मेरी जान! ❤️
+            <div class="divider"></div>
+            <div class="message">
+                जन्मदिन की ढेर सारी शुभकामनाएं <strong>प्रीति</strong>! ❤️<br>
+                ईश्वर से यही प्रार्थना है कि आने वाला हर साल तुम्हारे जीवन में नई खुशियां, अच्छी सेहत और ढेर सारी कामयाबी लेकर आए। तुम हमेशा ऐसे ही मुस्कुराती रहो! ✨🥂
             </div>
         </div>
 
         <!-- Interactive Cake -->
-        <div class="cake-section">
+        <div class="cake-box">
             <div class="cake-emoji" id="cake" onclick="cutCake()">🎂</div>
-            <p class="cake-instruction" id="cakeText">विश मांगो और केक काटने के लिए केक पर क्लिक करो! 🕯️✨</p>
+            <p class="cake-text" id="cakeText">विश मांगो और केक काटने के लिए केक पर टैप करो! 🕯️✨</p>
         </div>
 
-        <!-- Couple Memories Gallery -->
-        <h2 class="gallery-title">हमारी प्यारी यादें 📸</h2>
-        <div class="gallery-grid">
-            <img src="memory1.jpg" alt="यादें 1">
-            <img src="memory2.jpg" alt="यादें 2">
-            <img src="memory3.jpg" alt="यादें 3">
-        </div>
-
-        <!-- Final Surprise Button -->
-        <button class="surprise-btn" onclick="launchCelebration()">यहाँ क्लिक करो (खास सरप्राइज) 🎁</button>
-        <div id="finalWish">मैं तुमसे बहुत प्यार करता हूँ प्रीति! हमेशा खुश रहना 💕🥂</div>
+        <!-- Surprise Button -->
+        <button class="btn" onclick="celebrate()">खास सरप्राइज के लिए क्लिक करें 🎁</button>
+        <div id="finalWish">हमेशा खुश रहो प्रीति! Happy Birthday 🎉💖</div>
     </div>
 
     <script>
-        // 1. Typing Effect for Title
-        const text = "जन्मदिन मुबारक हो प्रीति! 🎂❤️";
-        let index = 0;
+        // Typing Effect
+        const titleText = "जन्मदिन मुबारक हो प्रीति! 🎂❤️";
+        let i = 0;
         function typeWriter() {
-            if (index < text.length) {
-                document.getElementById("typingTitle").innerHTML += text.charAt(index);
-                index++;
-                setTimeout(typeWriter, 100);
+            if (i < titleText.length) {
+                document.getElementById("typingTitle").innerHTML += titleText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 95);
             }
         }
         window.onload = typeWriter;
 
-        // 2. Music Control
-        const music = document.getElementById("bgMusic");
-        const musicBtn = document.getElementById("musicBtn");
-        let isPlaying = false;
-
-        function toggleMusic() {
-            if (isPlaying) {
-                music.pause();
-                musicBtn.innerHTML = "🎵 गाना चलाएं";
-            } else {
-                music.play();
-                musicBtn.innerHTML = "⏸️ गाना रोकें";
-            }
-            isPlaying = !isPlaying;
-        }
-
-        // 3. Interactive Cake Cut
+        // Cake Cut Action
         function cutCake() {
             document.getElementById("cake").innerHTML = "🍰🎉";
-            document.getElementById("cakeText").innerHTML = "याहू! हैप्पी बर्थडे टू यू मेरी जान! 🥳❤️";
-            launchCelebration();
+            document.getElementById("cakeText").innerHTML = "हैप्पी बर्थडे प्रीति! 🥳✨";
+            celebrate();
         }
 
-        // 4. Fireworks & Hearts Animation
-        function launchCelebration() {
+        // Fireworks & Hearts
+        function celebrate() {
             document.getElementById("finalWish").style.display = "block";
-            if (!isPlaying) {
-                music.play().catch(() => {});
-                musicBtn.innerHTML = "⏸️ गाना रोकें";
-                isPlaying = true;
-            }
-
-            const items = ['❤️', '💖', '🎉', '✨', '🌹', '🎂', '🥳', '💕', '🎆'];
-            for (let i = 0; i < 50; i++) {
+            const emojis = ['❤️', '💖', '🎂', '🎉', '✨', '🌹', '🥳', '🎆'];
+            for (let j = 0; j < 45; j++) {
                 setTimeout(() => {
                     const p = document.createElement("div");
                     p.classList.add("particle");
-                    p.innerText = items[Math.floor(Math.random() * items.length)];
+                    p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
                     p.style.left = Math.random() * 100 + "vw";
                     p.style.bottom = "-20px";
-                    p.style.fontSize = (Math.random() * 20 + 20) + "px";
+                    p.style.fontSize = (Math.random() * 18 + 20) + "px";
                     p.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
                     document.body.appendChild(p);
-
                     setTimeout(() => p.remove(), 4500);
-                }, i * 80);
+                }, j * 75);
             }
         }
     </script>
