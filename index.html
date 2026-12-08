@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Priti ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>जन्मदिन मुबारक हो प्रीति ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -13,205 +13,382 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background: radial-gradient(circle at top, #2b091c 0%, #12030b 100%);
+            color: #fff;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            color: #333;
             overflow-x: hidden;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            max-width: 650px;
-            width: 100%;
-            border-radius: 25px;
-            padding: 40px 30px;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Background Stars */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background-image: radial-gradient(2px 2px at 20px 30px, #ffd700, rgba(0,0,0,0)),
+                              radial-gradient(2px 2px at 40px 70px, #ff758c, rgba(0,0,0,0)),
+                              radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
             position: relative;
-            z-index: 10;
+            z-index: 2;
         }
 
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            z-index: 100;
+            transition: 0.3s;
+        }
+
+        .music-btn:hover {
+            background: #e91e63;
+        }
+
+        /* Header */
         h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3.5rem;
-            color: #e91e63;
+            font-family: 'Rozha One', serif;
+            font-size: 3.2rem;
+            background: linear-gradient(45deg, #ff758c, #ffd700, #ff7eb3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 10px;
-            animation: pulse 2s infinite;
+            min-height: 75px;
         }
 
-        .subtitle {
-            font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 30px;
+        .tagline {
+            font-size: 1.15rem;
+            color: #f8bbd0;
+            margin-bottom: 40px;
         }
 
-        .photos-container {
+        /* Couple Main Photos */
+        .couple-section {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 20px;
-            margin-bottom: 30px;
+            gap: 25px;
+            margin-bottom: 45px;
             flex-wrap: wrap;
         }
 
-        .photo-box {
-            text-align: center;
+        .photo-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 117, 140, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s ease;
         }
 
-        .photo-box img {
-            width: 160px;
-            height: 160px;
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: #ffd700;
+        }
+
+        .photo-card img {
+            width: 180px;
+            height: 180px;
             object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid #ff758c;
-            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
-            transition: transform 0.3s ease;
-        }
-
-        .photo-box img:hover {
-            transform: scale(1.08);
-        }
-
-        .photo-label {
-            margin-top: 10px;
-            font-weight: 600;
-            color: #e91e63;
-            font-size: 1rem;
-        }
-
-        .heart-icon {
-            font-size: 2.5rem;
-            color: #e91e63;
-            animation: heartbeat 1.2s infinite;
-        }
-
-        .message {
-            background: #fff0f5;
-            padding: 20px;
             border-radius: 15px;
-            line-height: 1.7;
-            font-size: 1rem;
-            color: #444;
-            margin-bottom: 25px;
-            border-left: 4px solid #e91e63;
+            border: 3px solid #ff758c;
         }
 
-        .btn {
-            background: linear-gradient(45deg, #e91e63, #ff5252);
+        .photo-title {
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #ffd700;
+        }
+
+        .beating-heart {
+            font-size: 3rem;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Shayari & Message Box */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 35px 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .shayari {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #ffe082;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .love-letter {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #f3e5f5;
+        }
+
+        /* Interactive Cake Section */
+        .cake-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(145deg, rgba(233,30,99,0.2), rgba(255,193,7,0.1));
+            border-radius: 25px;
+            border: 1px dashed #ff758c;
+        }
+
+        .cake-emoji {
+            font-size: 5rem;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s;
+            user-select: none;
+        }
+
+        .cake-emoji:hover {
+            transform: scale(1.15);
+        }
+
+        .cake-instruction {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #ffd700;
+        }
+
+        /* Memories Gallery */
+        .gallery-title {
+            font-family: 'Rozha One', serif;
+            font-size: 2rem;
+            color: #ff758c;
+            margin-bottom: 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            border-color: #ff758c;
+        }
+
+        /* Surprise Button */
+        .surprise-btn {
+            background: linear-gradient(45deg, #e91e63, #ff9800);
             color: white;
             border: none;
-            padding: 14px 32px;
-            font-size: 1.1rem;
-            font-weight: 600;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.5);
+            transition: 0.3s;
+            font-family: 'Noto Sans Devanagari', sans-serif;
         }
 
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.6);
+        .surprise-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(255, 152, 0, 0.6);
         }
 
-        .hidden-wish {
+        #finalWish {
             display: none;
-            margin-top: 20px;
-            font-family: 'Dancing Script', cursive;
-            font-size: 2rem;
-            color: #d81b60;
+            margin-top: 25px;
+            font-size: 1.8rem;
+            font-family: 'Rozha One', serif;
+            color: #ffd700;
+            animation: fadeIn 1s ease;
         }
 
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.25); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-        }
-
-        /* Floating Hearts */
-        .floating-heart {
+        /* Floating Elements */
+        .particle {
             position: fixed;
-            bottom: -20px;
-            font-size: 24px;
-            animation: floatUp 4s linear forwards;
-            z-index: 1;
             pointer-events: none;
+            z-index: 999;
+            animation: rise 4s ease-out forwards;
         }
 
-        @keyframes floatUp {
-            to {
-                transform: translateY(-110vh) rotate(360deg);
-                opacity: 0;
-            }
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
         }
 
-        @media (max-width: 480px) {
-            h1 { font-size: 2.7rem; }
-            .photo-box img { width: 130px; height: 130px; }
+        @media (max-width: 500px) {
+            h1 { font-size: 2.3rem; }
+            .photo-card img { width: 140px; height: 140px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h1>Happy Birthday Priti! 🎂</h1>
-        <p class="subtitle">To the most special person in my life ✨</p>
+    <div class="stars"></div>
 
-        <!-- Photos Section -->
-        <div class="photos-container">
-            <div class="photo-box">
-                <!-- Apni photo ka naam yahan 'my-photo.jpg' rakhein -->
-                <img src="my-photo.jpg" alt="My Photo">
-                <div class="photo-label">Yours ❤️</div>
+    <!-- Background Music (Apne gaane ki file ka naam song.mp3 rakhein) -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-btn" onclick="toggleMusic()" id="musicBtn">🎵 गाना चलाएं</button>
+
+    <div class="container">
+        <!-- Typing Title -->
+        <h1 id="typingTitle"></h1>
+        <p class="tagline">मेरी दुनिया की सबसे खूबसूरत और खास इंसान के लिए ✨</p>
+
+        <!-- Couple Photos -->
+        <div class="couple-section">
+            <div class="photo-card">
+                <!-- Apni photo ka naam my-photo.jpg rakhein -->
+                <img src="my-photo.jpg" alt="मेरी फोटो">
+                <div class="photo-title">तुम्हारा ❤️</div>
             </div>
 
-            <div class="heart-icon">💖</div>
+            <div class="beating-heart">💖</div>
 
-            <div class="photo-box">
-                <!-- Priti ki photo ka naam yahan 'priti.jpg' rakhein -->
-                <img src="priti.jpg" alt="Priti">
-                <div class="photo-label">Birthday Girl 👑</div>
+            <div class="photo-card">
+                <!-- Priti ki photo ka naam priti.jpg rakhein -->
+                <img src="priti.jpg" alt="प्रीति">
+                <div class="photo-title">मेरी जान - प्रीति 👑</div>
             </div>
         </div>
 
-        <!-- Birthday Message -->
-        <div class="message">
-            Dear <strong>Priti</strong>,<br><br>
-            Tumhari muskurahat meri har khushi ki wajah hai. Aaj ke is khaas din par main bas yahi dua karta hoon ki tumhari zindagi hamesha khushiyon, pyaar aur kamyabi se bhari rahe. Mere saath rehne aur har pal ko itna khoobsurat banane ke liye thank you! ❤️
+        <!-- Hindi Shayari & Message -->
+        <div class="glass-box">
+            <div class="shayari">
+                "हर राह आसान हो, हर राह पर खुशियां हों,<br>
+                हर दिन खूबसूरत हो, ऐसा ही पूरा जीवन हो,<br>
+                यही हर दिन मेरी दुआ हो,<br>
+                ऐसा ही तुम्हारा हर जन्मदिन हो!" 🌹
+            </div>
+            <div class="love-letter">
+                प्यारी <strong>प्रीति</strong>,<br><br>
+                तुम्हारे आने से मेरी ज़िंदगी में बहार आ गई है। तुम्हारी एक मुस्कान मेरे सारे ग़म भुला देती है। आज तुम्हारे जन्मदिन पर मैं भगवान से बस यही प्रार्थना करता हूँ कि तुम्हें दुनिया की हर खुशी मिले और हम हमेशा ऐसे ही साथ रहें। जन्मदिन की ढेर सारी शुभकामनाएं मेरी जान! ❤️
+            </div>
         </div>
 
-        <button class="btn" onclick="celebrate()">Click for a Surprise 🎉</button>
-        <div class="hidden-wish" id="surpriseText">I Love You Forever, Priti! 💕🥂</div>
+        <!-- Interactive Cake -->
+        <div class="cake-section">
+            <div class="cake-emoji" id="cake" onclick="cutCake()">🎂</div>
+            <p class="cake-instruction" id="cakeText">विश मांगो और केक काटने के लिए केक पर क्लिक करो! 🕯️✨</p>
+        </div>
+
+        <!-- Couple Memories Gallery -->
+        <h2 class="gallery-title">हमारी प्यारी यादें 📸</h2>
+        <div class="gallery-grid">
+            <img src="memory1.jpg" alt="यादें 1">
+            <img src="memory2.jpg" alt="यादें 2">
+            <img src="memory3.jpg" alt="यादें 3">
+        </div>
+
+        <!-- Final Surprise Button -->
+        <button class="surprise-btn" onclick="launchCelebration()">यहाँ क्लिक करो (खास सरप्राइज) 🎁</button>
+        <div id="finalWish">मैं तुमसे बहुत प्यार करता हूँ प्रीति! हमेशा खुश रहना 💕🥂</div>
     </div>
 
     <script>
-        function celebrate() {
-            document.getElementById('surpriseText').style.display = 'block';
-            
-            // Create floating hearts & confetti emojis
-            const emojis = ['❤️', '💖', '🎂', '🎉', '✨', '🌹', '💕'];
-            for (let i = 0; i < 35; i++) {
-                setTimeout(() => {
-                    const heart = document.createElement('div');
-                    heart.classList.add('floating-heart');
-                    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-                    heart.style.left = Math.random() * 100 + 'vw';
-                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
-                    document.body.appendChild(heart);
+        // 1. Typing Effect for Title
+        const text = "जन्मदिन मुबारक हो प्रीति! 🎂❤️";
+        let index = 0;
+        function typeWriter() {
+            if (index < text.length) {
+                document.getElementById("typingTitle").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        window.onload = typeWriter;
 
-                    setTimeout(() => {
-                        heart.remove();
-                    }, 5000);
-                }, i * 100);
+        // 2. Music Control
+        const music = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = "🎵 गाना चलाएं";
+            } else {
+                music.play();
+                musicBtn.innerHTML = "⏸️ गाना रोकें";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 3. Interactive Cake Cut
+        function cutCake() {
+            document.getElementById("cake").innerHTML = "🍰🎉";
+            document.getElementById("cakeText").innerHTML = "याहू! हैप्पी बर्थडे टू यू मेरी जान! 🥳❤️";
+            launchCelebration();
+        }
+
+        // 4. Fireworks & Hearts Animation
+        function launchCelebration() {
+            document.getElementById("finalWish").style.display = "block";
+            if (!isPlaying) {
+                music.play().catch(() => {});
+                musicBtn.innerHTML = "⏸️ गाना रोकें";
+                isPlaying = true;
+            }
+
+            const items = ['❤️', '💖', '🎉', '✨', '🌹', '🎂', '🥳', '💕', '🎆'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const p = document.createElement("div");
+                    p.classList.add("particle");
+                    p.innerText = items[Math.floor(Math.random() * items.length)];
+                    p.style.left = Math.random() * 100 + "vw";
+                    p.style.bottom = "-20px";
+                    p.style.fontSize = (Math.random() * 20 + 20) + "px";
+                    p.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+                    document.body.appendChild(p);
+
+                    setTimeout(() => p.remove(), 4500);
+                }, i * 80);
             }
         }
     </script>
