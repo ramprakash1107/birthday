@@ -14,8 +14,6 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #f6f1ea;
-      color: #1f1a17;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -23,19 +21,35 @@
       padding: 36px 18px 60px;
       overflow-x: hidden;
       position: relative;
+      color: #fff6f2;
+      background: linear-gradient(-45deg, #1b0a1f, #4a0e2e, #8a1f3d, #2c103b, #6e1435);
+      background-size: 400% 400%;
+      animation: liveGradient 10s ease infinite;
     }
 
-    /* Subtle gold & burgundy dots */
+    @keyframes liveGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glowing floating orbs & sparkles */
     .sparkles {
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(circle, rgba(196, 154, 108, 0.4) 1.6px, transparent 1.6px),
-        radial-gradient(circle, rgba(138, 36, 36, 0.18) 1.2px, transparent 1.2px);
-      background-size: 85px 85px, 125px 125px;
+        radial-gradient(circle, rgba(255, 214, 153, 0.55) 1.6px, transparent 1.6px),
+        radial-gradient(circle, rgba(255, 118, 162, 0.45) 1.4px, transparent 1.4px);
+      background-size: 80px 80px, 120px 120px;
       background-position: 10px 20px, 45px 60px;
-      opacity: 0.75;
+      animation: twinkle 4s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.45; }
+      to { opacity: 0.95; }
     }
 
     .wrapper {
@@ -48,33 +62,36 @@
 
     .kicker {
       font-size: 0.78rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #8a2424;
+      color: #ffd1dc;
       font-weight: 600;
       margin-bottom: 8px;
+      text-shadow: 0 0 12px rgba(255, 120, 165, 0.75);
     }
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 2.35rem;
+      font-size: 2.4rem;
       font-weight: 700;
       line-height: 1.15;
-      color: #1c1614;
+      color: #ffffff;
       margin-bottom: 6px;
+      text-shadow: 0 0 18px rgba(255, 110, 160, 0.65), 0 0 36px rgba(255, 190, 130, 0.35);
     }
 
     .jaan-sub {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1.3rem;
-      color: #8a2424;
+      font-size: 1.35rem;
+      color: #ffde9e;
       margin-bottom: 10px;
+      text-shadow: 0 0 14px rgba(255, 200, 110, 0.7);
     }
 
     .hint {
       font-size: 0.9rem;
-      color: #7c6f65;
+      color: #f5d6e0;
       margin-bottom: 24px;
     }
 
@@ -85,7 +102,7 @@
     }
 
     .envelope-wrap.is-open {
-      padding-top: 150px;
+      padding-top: 155px;
     }
 
     .envelope-stage {
@@ -95,14 +112,15 @@
       margin: 0 auto 24px;
       cursor: pointer;
       perspective: 1000px;
+      filter: drop-shadow(0 0 26px rgba(255, 95, 145, 0.45));
     }
 
     .envelope-back {
       position: absolute;
       inset: 0;
-      background: #8a2424;
+      background: linear-gradient(135deg, #8a1638, #5c0c27);
       border-radius: 6px 6px 10px 10px;
-      box-shadow: 0 22px 45px rgba(58, 28, 20, 0.2);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 95, 145, 0.4);
     }
 
     .ribbon-left,
@@ -110,9 +128,9 @@
       position: absolute;
       width: 58px;
       height: 12px;
-      background: #8a2424;
+      background: linear-gradient(90deg, #ff5e8e, #9e1840);
       z-index: 0;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 0 14px rgba(255, 94, 142, 0.7);
     }
 
     .ribbon-left {
@@ -136,12 +154,12 @@
       right: 16px;
       bottom: 12px;
       height: 200px;
-      background: #fffdf9;
-      border: 1px solid #e6ddd0;
-      border-radius: 8px;
+      background: #fffaf5;
+      border: 1.5px solid rgba(255, 200, 140, 0.75);
+      border-radius: 10px;
       padding: 16px 16px 14px;
       z-index: 2;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), 0 0 24px rgba(255, 150, 180, 0.45);
       transform: translateY(0);
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), height 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
@@ -151,16 +169,16 @@
     }
 
     .envelope-stage.open .letter-card {
-      transform: translateY(-138px);
-      height: 315px;
+      transform: translateY(-142px);
+      height: 325px;
     }
 
     .polaroid {
       width: 118px;
       background: #fff;
-      padding: 6px 6px 14px;
-      border: 1px solid #e5ddd2;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      padding: 6px 6px 12px;
+      border: 1px solid #ffd5e0;
+      box-shadow: 0 6px 18px rgba(255, 70, 130, 0.28);
       margin-bottom: 10px;
       flex-shrink: 0;
       transform: rotate(-2deg);
@@ -176,8 +194,8 @@
 
     .letter-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      color: #8a2424;
+      font-size: 1.18rem;
+      color: #a31845;
       margin-bottom: 6px;
       opacity: 0;
       transition: opacity 0.4s ease 0.2s;
@@ -185,9 +203,10 @@
 
     .letter-text {
       font-size: 0.84rem;
-      line-height: 1.6;
-      color: #463c35;
+      line-height: 1.65;
+      color: #3d2430;
       margin-bottom: 12px;
+      font-weight: 500;
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.45s ease 0.25s, transform 0.45s ease 0.25s;
@@ -206,7 +225,8 @@
       align-items: center;
       gap: 8px;
       font-size: 0.8rem;
-      color: #6b5e54;
+      color: #7d364d;
+      font-weight: 600;
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.45s ease 0.35s, transform 0.45s ease 0.35s;
@@ -217,7 +237,8 @@
       height: 28px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #8a2424;
+      border: 1.5px solid #c92458;
+      box-shadow: 0 0 10px rgba(255, 80, 140, 0.45);
     }
 
     /* Envelope Front */
@@ -231,7 +252,7 @@
     .pocket-left {
       position: absolute;
       inset: 0;
-      background: #efe7da;
+      background: #f5ebe0;
       clip-path: polygon(0 0, 50% 54%, 0 100%);
       border-radius: 0 0 0 10px;
     }
@@ -239,7 +260,7 @@
     .pocket-right {
       position: absolute;
       inset: 0;
-      background: #ebe2d3;
+      background: #eedfd3;
       clip-path: polygon(100% 0, 50% 54%, 100% 100%);
       border-radius: 0 0 10px 0;
     }
@@ -247,10 +268,10 @@
     .pocket-bottom {
       position: absolute;
       inset: 0;
-      background: #f5efe4;
+      background: #fff5ec;
       clip-path: polygon(0 100%, 50% 48%, 100% 100%);
       border-radius: 0 0 10px 10px;
-      filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.05));
+      filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.08));
     }
 
     .flap {
@@ -259,7 +280,7 @@
       left: 0;
       right: 0;
       height: 130px;
-      background: #8a2424;
+      background: linear-gradient(180deg, #b81d4e, #7a1033);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transform: rotateX(0deg);
@@ -281,18 +302,24 @@
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #b83b36, #7a1c1c 75%);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+      background: radial-gradient(circle at 35% 30%, #ff5c8a, #9e1139 75%);
+      box-shadow: 0 0 22px rgba(255, 80, 130, 0.85), inset 0 2px 4px rgba(255, 255, 255, 0.35);
       z-index: 5;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f6e7dc;
+      color: #fff6f2;
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.05rem;
       transition: transform 0.35s ease, top 0.35s ease;
-      border: 2px solid rgba(255, 220, 200, 0.22);
+      border: 2px solid rgba(255, 220, 230, 0.5);
+      animation: sealGlow 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes sealGlow {
+      from { box-shadow: 0 0 14px rgba(255, 80, 130, 0.65); }
+      to { box-shadow: 0 0 28px rgba(255, 160, 190, 0.95); }
     }
 
     .envelope-stage.open .wax-seal {
@@ -301,23 +328,23 @@
     }
 
     .toggle-btn {
-      background: #8a2424;
-      color: #fffaf4;
-      border: none;
-      padding: 12px 26px;
+      background: linear-gradient(135deg, #ff5e8e, #c9184a);
+      color: #ffffff;
+      border: 1px solid rgba(255, 220, 230, 0.45);
+      padding: 12px 28px;
       border-radius: 999px;
       font-size: 0.92rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      box-shadow: 0 8px 20px rgba(138, 36, 36, 0.22);
-      transition: transform 0.2s, opacity 0.2s;
+      box-shadow: 0 0 22px rgba(255, 77, 136, 0.65);
+      transition: transform 0.2s, box-shadow 0.2s;
       margin-bottom: 34px;
     }
 
     .toggle-btn:hover {
-      opacity: 0.93;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(255, 110, 160, 0.9);
     }
 
     /* Multi-photo Memories Section below */
@@ -338,14 +365,15 @@
 
     .section-heading {
       font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: #1c1614;
+      font-size: 1.7rem;
+      color: #ffffff;
       margin-bottom: 6px;
+      text-shadow: 0 0 16px rgba(255, 120, 165, 0.65);
     }
 
     .section-sub {
       font-size: 0.86rem;
-      color: #7c6f65;
+      color: #f4d6e1;
       margin-bottom: 20px;
     }
 
@@ -357,10 +385,10 @@
     }
 
     .g-card {
-      background: #fff;
+      background: #fffaf5;
       padding: 8px 8px 16px;
-      border: 1px solid #e4dbce;
-      box-shadow: 0 10px 22px rgba(31, 26, 23, 0.08);
+      border: 1.5px solid rgba(255, 190, 210, 0.7);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), 0 0 22px rgba(255, 95, 145, 0.45);
     }
 
     .g-card.left {
@@ -383,16 +411,19 @@
       margin-top: 8px;
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 0.92rem;
-      color: #8a2424;
+      font-size: 0.94rem;
+      color: #a31845;
+      font-weight: 600;
     }
 
     .duo-banner {
-      background: #fffdf9;
-      border: 1px solid #e4dbce;
-      border-radius: 16px;
-      padding: 18px 16px;
-      box-shadow: 0 10px 24px rgba(31, 26, 23, 0.06);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 200, 220, 0.35);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25), 0 0 24px rgba(255, 100, 150, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -411,25 +442,27 @@
       height: 72px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2.5px solid #8a2424;
+      border: 2.5px solid #ffd1dc;
+      box-shadow: 0 0 18px rgba(255, 110, 160, 0.65);
     }
 
     .duo-heart {
-      font-size: 1.4rem;
-      color: #8a2424;
+      font-size: 1.5rem;
+      filter: drop-shadow(0 0 10px rgba(255, 80, 130, 0.9));
     }
 
     .duo-banner p {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: #463c35;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #fff4f8;
     }
 
     .sign {
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.25rem;
-      color: #8a2424;
+      color: #ffde9e;
+      text-shadow: 0 0 12px rgba(255, 205, 120, 0.65);
     }
   </style>
 </head>
@@ -455,7 +488,9 @@
           </div>
           <div class="letter-title">Meri Jaan,</div>
           <p class="letter-text">
-            Aapki muskaan meri sabse badi khushi hai. Aaj aapka din hai — hamesha khush raho, healthy raho, aur aise hi mere saath rehna.
+            Teri ek muskaan se mera har din sanwar jaata hai,<br />
+            Tu paas ho toh har gham khud hi bikhar jaata hai.<br />
+            Janamdin mubarak ho meri jaan — tu hamesha khush rehna.
           </p>
           <div class="sender-row">
             <img src="Ram.jpg.JPG" alt="Ram" />
@@ -500,7 +535,7 @@
           <img src="priti.jpg.JPG" alt="Priti" />
         </div>
         <p>
-          Janamdin ki dher saari badhai, meri jaan. Har pal aapke saath bitana mere liye sabse khaas hai.
+          Har janamdin par meri bas yahi dua hai, tere chehare ki chamak aur humara saath hamesha bana rahe.
         </p>
         <div class="sign">— Hamesha Tumhara, Ram</div>
       </div>
