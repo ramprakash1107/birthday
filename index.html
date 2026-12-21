@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Priti</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <title>Happy 20th Birthday Priti ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -15,302 +15,362 @@
     body {
       font-family: 'Poppins', sans-serif;
       min-height: 100vh;
+      background: radial-gradient(circle at top left, #2b1055, #1b102f 45%, #0d0718 100%);
+      color: #f8f4ff;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at top, #ffe6dc 0%, #f6b89e 48%, #e58e73 100%);
-      color: #232323;
+      padding: 28px 16px 50px;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .card {
+    /* Confetti Canvas */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
       width: 100%;
-      max-width: 450px;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 24px;
-      padding: 28px 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
-      text-align: center;
+      max-width: 500px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: #b84a27;
-      background: #fff0ea;
-      padding: 5px 12px;
+    /* Hero Glass Card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 215, 170, 0.28);
+      border-radius: 28px;
+      padding: 34px 24px 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge-20 {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      color: #1b102f;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 16px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(246, 211, 101, 0.35);
+    }
+
+    .big-20 {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: 1;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff6d6 0%, #f7c96e 45%, #ff8fa3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 6px 18px rgba(247, 201, 110, 0.25));
     }
 
     h1 {
-      font-size: 1.85rem;
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
     }
 
     .subtitle {
-      font-size: 0.9rem;
-      color: #666;
-      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: #d6c9ef;
+      margin-bottom: 24px;
     }
 
-    .photo-wrap {
-      width: 170px;
-      height: 170px;
-      margin: 0 auto 18px;
+    /* Priti Photo Frame */
+    .photo-ring {
+      width: 195px;
+      height: 195px;
+      margin: 0 auto 22px;
       border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #ff7e5f, #feb47b);
-      box-shadow: 0 10px 24px rgba(255, 126, 95, 0.25);
+      padding: 5px;
+      background: linear-gradient(135deg, #f6d365, #ff7eb3, #9f7aea);
+      box-shadow: 0 0 35px rgba(255, 126, 179, 0.35);
+      animation: glow 3.5s ease-in-out infinite alternate;
     }
 
-    .photo-wrap img {
+    @keyframes glow {
+      from { box-shadow: 0 0 22px rgba(246, 211, 101, 0.35); }
+      to { box-shadow: 0 0 42px rgba(255, 126, 179, 0.55); }
+    }
+
+    .photo-ring img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
       display: block;
+      border: 3px solid #1b102f;
     }
 
-    .wish-box {
-      background: #fff7f4;
-      border: 1px solid #ffe2d7;
-      border-radius: 16px;
-      padding: 15px;
-      font-size: 0.93rem;
-      line-height: 1.65;
-      margin-bottom: 16px;
+    .main-msg {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #efe8ff;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px 18px;
     }
 
-    .player {
-      background: #1f1f24;
-      color: #fff;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .player-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* 3 Mini Highlight Cards */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
-    .track-title {
-      font-size: 0.92rem;
-      font-weight: 600;
+    .h-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .track-sub {
-      font-size: 0.78rem;
-      color: #c7c7d1;
+    .h-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(246, 211, 101, 0.5);
     }
 
-    .play-btn {
+    .h-card span {
+      font-size: 1.4rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .h-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #ffe39e;
+      margin-bottom: 2px;
+    }
+
+    .h-card small {
+      font-size: 0.72rem;
+      color: #cbbfe6;
+    }
+
+    /* Surprise Card */
+    .action-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f6d365 0%, #ff8fa3 100%);
+      color: #1b102f;
       border: none;
-      background: #ff7e5f;
-      color: #fff;
+      padding: 13px 28px;
+      font-size: 0.96rem;
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 9px 16px;
       border-radius: 999px;
       cursor: pointer;
-      white-space: nowrap;
+      box-shadow: 0 10px 25px rgba(246, 211, 101, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Poppins', sans-serif;
     }
 
-    .play-btn:hover {
-      opacity: 0.92;
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 143, 163, 0.45);
     }
 
-    .progress-wrap {
-      margin-top: 12px;
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: #ff9a76;
-      transition: width 0.2s linear;
-    }
-
-    .time-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: #b8b8c5;
-      margin-top: 6px;
-    }
-
-    .note-btn {
-      width: 100%;
-      border: 1px solid #ffb399;
-      background: transparent;
-      color: #b84a27;
-      font-weight: 500;
-      font-size: 0.9rem;
-      padding: 10px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-
-    .note-btn:hover {
-      background: #fff3ee;
-    }
-
-    .extra-note {
+    .reveal-box {
       display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #e2d5cf;
-      font-size: 0.88rem;
-      color: #444;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(255, 215, 170, 0.35);
+      animation: fadeUp 0.6s ease;
     }
 
-    .duo {
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .duo-frame {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
-    .duo img {
-      width: 52px;
-      height: 52px;
+    .duo-frame img {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #ff7e5f;
+      border: 2.5px solid #f7c96e;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
-    .status {
+    .duo-plus {
+      font-size: 1.3rem;
+      color: #ff8fa3;
+    }
+
+    .reveal-box p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #f0e8ff;
+    }
+
+    .sign {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #f7c96e;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
       font-size: 0.78rem;
-      color: #ffb499;
-      margin-top: 6px;
-      min-height: 18px;
+      color: #9e8fc2;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="tag">Birthday Edition</div>
-    <h1>Happy Birthday Priti</h1>
-    <p class="subtitle">Simple wish, accha mood, aur thoda Bhojpuri vibe</p>
 
-    <div class="photo-wrap">
-      <img src="priti.jpg.JPG" alt="Priti" />
-    </div>
+  <canvas id="confetti"></canvas>
 
-    <div class="wish-box">
-      Janamdin ki dher saari badhai! Aaj ka din mast jaye, chehare par smile bani rahe, aur party kab mil rahi hai?
-    </div>
+  <main class="container">
+    <section class="hero-card">
+      <div class="badge-20">✨ Chapter 20 Begins ✨</div>
+      <div class="big-20">20</div>
+      <h1>Happy Birthday, Priti</h1>
+      <p class="subtitle">Cheers to twenty amazing years and everything ahead</p>
 
-    <section class="player">
-      <div class="player-top">
-        <div>
-          <div class="track-title">Bhojpuri Special Track</div>
-          <div class="track-sub">Tap Play to start music</div>
-        </div>
-        <button class="play-btn" id="playBtn" type="button">Play</button>
-      </div>
-
-      <div class="progress-wrap" id="progressWrap" aria-label="Seek audio">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
-
-      <div class="time-row">
-        <span id="currentTime">0:00</span>
-        <span id="duration">0:00</span>
-      </div>
-      <div class="status" id="statusText"></div>
-
-      <!-- Repo mein song.mp3 rakhein ya neeche apna MP3 URL daalein -->
-      <audio id="bhojpuriAudio" preload="metadata">
-        <source src="song.mp3" type="audio/mpeg" />
-      </audio>
-    </section>
-
-    <button class="note-btn" id="noteBtn" type="button">Chhota sa note dekho</button>
-
-    <div class="extra-note" id="extraNote">
-      <div class="duo">
-        <img src="Ram.jpg.JPG" alt="Ram" />
-        <span>×</span>
+      <div class="photo-ring">
         <img src="priti.jpg.JPG" alt="Priti" />
       </div>
-      <p>Bas itna hi — acha dost/partner milna badi baat hai. — Ram</p>
-    </div>
+
+      <div class="main-msg">
+        Welcome to your 20s! Aapke sapne poore hon, chehare par hamesha smile bani rahe, aur yeh naya saal aapke liye dher saari khushiyan aur success lekar aaye.
+      </div>
+    </section>
+
+    <section class="highlights">
+      <div class="h-card">
+        <span>✨</span>
+        <strong>Glow</strong>
+        <small>Hamesha shine karo</small>
+      </div>
+      <div class="h-card">
+        <span>🎯</span>
+        <strong>Dreams</strong>
+        <small>Sab goals poore hon</small>
+      </div>
+      <div class="h-card">
+        <span>🎂</span>
+        <strong>20th</strong>
+        <small>Best year yet</small>
+      </div>
+    </section>
+
+    <section class="action-card">
+      <button class="btn-gold" id="surpriseBtn" type="button">Celebrate & Open Note 🎉</button>
+
+      <div class="reveal-box" id="revealBox">
+        <div class="duo-frame">
+          <img src="Ram.jpg.JPG" alt="Ram" />
+          <span class="duo-plus">✦</span>
+          <img src="priti.jpg.JPG" alt="Priti" />
+        </div>
+        <p>
+          20th birthday sabse khaas hota hai — enjoy every single moment of today. Party pending hai!
+        </p>
+        <div class="sign">— Ram</div>
+      </div>
+    </section>
+
+    <footer>Made specially for Priti's 20th Birthday</footer>
   </main>
 
   <script>
-    const audio = document.getElementById('bhojpuriAudio');
-    const playBtn = document.getElementById('playBtn');
-    const progressBar = document.getElementById('progressBar');
-    const progressWrap = document.getElementById('progressWrap');
-    const currentTimeEl = document.getElementById('currentTime');
-    const durationEl = document.getElementById('duration');
-    const statusText = document.getElementById('statusText');
-    const noteBtn = document.getElementById('noteBtn');
-    const extraNote = document.getElementById('extraNote');
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    const colors = ['#f6d365', '#ff8fa3', '#c084fc', '#ffffff', '#fda085'];
 
-    function formatTime(sec) {
-      if (!Number.isFinite(sec)) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function spawnConfetti(count = 45) {
+      for (let i = 0; i < count; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * canvas.height * 0.4,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 2.2 + 1.2,
+          speedX: (Math.random() - 0.5) * 1.4,
+          rot: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 6
+        });
+      }
     }
 
-    playBtn.addEventListener('click', async () => {
-      if (audio.paused) {
-        try {
-          await audio.play();
-          playBtn.textContent = 'Pause';
-          statusText.textContent = '';
-        } catch (err) {
-          statusText.textContent = 'Repo mein song.mp3 upload karein ya valid MP3 link lagayein.';
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, idx) => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rot += p.rotSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+
+        if (p.y > canvas.height + 20) {
+          pieces.splice(idx, 1);
         }
-      } else {
-        audio.pause();
-        playBtn.textContent = 'Play';
-      }
-    });
+      });
+      requestAnimationFrame(updateConfetti);
+    }
 
-    audio.addEventListener('loadedmetadata', () => {
-      durationEl.textContent = formatTime(audio.duration);
-    });
+    spawnConfetti(50);
+    updateConfetti();
 
-    audio.addEventListener('timeupdate', () => {
-      currentTimeEl.textContent = formatTime(audio.currentTime);
-      if (audio.duration) {
-        progressBar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
-      }
-    });
+    const btn = document.getElementById('surpriseBtn');
+    const revealBox = document.getElementById('revealBox');
 
-    audio.addEventListener('ended', () => {
-      playBtn.textContent = 'Play';
-      progressBar.style.width = '0%';
-    });
-
-    progressWrap.addEventListener('click', (e) => {
-      if (!audio.duration) return;
-      const rect = progressWrap.getBoundingClientRect();
-      const ratio = (e.clientX - rect.left) / rect.width;
-      audio.currentTime = ratio * audio.duration;
-    });
-
-    noteBtn.addEventListener('click', () => {
-      const isOpen = extraNote.style.display === 'block';
-      extraNote.style.display = isOpen ? 'none' : 'block';
-      noteBtn.textContent = isOpen ? 'Chhota sa note dekho' : 'Note chhupayein';
+    btn.addEventListener('click', () => {
+      revealBox.style.display = 'block';
+      spawnConfetti(80);
+      btn.textContent = '🎉 Happy 20th, Priti! 🎉';
     });
   </script>
 </body>
