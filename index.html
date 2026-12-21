@@ -1,248 +1,317 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Priti! ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Priti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fad0c4 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow-x: hidden;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-        }
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #ffe6dc 0%, #f6b89e 48%, #e58e73 100%);
+      color: #232323;
+    }
 
-        .hearts-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
+    .card {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+      text-align: center;
+    }
 
-        .heart {
-            position: absolute;
-            bottom: -50px;
-            font-size: 20px;
-            animation: floatUp 6s linear infinite;
-            opacity: 0.7;
-        }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #b84a27;
+      background: #fff0ea;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
 
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(1) rotate(0deg);
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(-110vh) scale(1.4) rotate(360deg);
-                opacity: 0;
-            }
-        }
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
 
-        .card {
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 25px;
-            padding: 35px 25px;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-            position: relative;
-            z-index: 1;
-            animation: fadeIn 1.2s ease-out;
-        }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .photo-wrap {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      box-shadow: 0 10px 24px rgba(255, 126, 95, 0.25);
+    }
 
-        h1 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
-        }
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
 
-        .subtitle {
-            font-size: 1rem;
-            font-weight: 300;
-            margin-bottom: 25px;
-            letter-spacing: 0.5px;
-        }
+    .wish-box {
+      background: #fff7f4;
+      border: 1px solid #ffe2d7;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
 
-        .photo-frame {
-            width: 210px;
-            height: 210px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            padding: 6px;
-            background: linear-gradient(45deg, #fff, #ffdde1, #fff);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            animation: pulse 2.5s infinite;
-        }
+    .player {
+      background: #1f1f24;
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
 
-        .photo-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            display: block;
-        }
+    .player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-        }
+    .track-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
 
-        .message {
-            font-size: 0.98rem;
-            line-height: 1.7;
-            margin: 15px 0 25px;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 18px;
-            border-radius: 15px;
-        }
+    .track-sub {
+      font-size: 0.78rem;
+      color: #c7c7d1;
+    }
 
-        .btn {
-            background: #fff;
-            color: #ff4b72;
-            border: none;
-            padding: 12px 28px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-            transition: transform 0.2s, box-shadow 0.2s;
-            font-family: 'Poppins', sans-serif;
-        }
+    .play-btn {
+      border: none;
+      background: #ff7e5f;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
-        }
+    .play-btn:hover {
+      opacity: 0.92;
+    }
 
-        .surprise-box {
-            display: none;
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.6);
-            animation: fadeIn 0.8s ease-out;
-        }
+    .progress-wrap {
+      margin-top: 12px;
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
 
-        .couple-photos {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            margin: 15px 0;
-        }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #ff9a76;
+      transition: width 0.2s linear;
+    }
 
-        .mini-photo {
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #fff;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #b8b8c5;
+      margin-top: 6px;
+    }
 
-        .heart-icon {
-            font-size: 1.8rem;
-            animation: pulse 1.2s infinite;
-        }
+    .note-btn {
+      width: 100%;
+      border: 1px solid #ffb399;
+      background: transparent;
+      color: #b84a27;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
 
-        .signature {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.8rem;
-            margin-top: 12px;
-        }
-    </style>
+    .note-btn:hover {
+      background: #fff3ee;
+    }
+
+    .extra-note {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #e2d5cf;
+      font-size: 0.88rem;
+      color: #444;
+    }
+
+    .duo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .duo img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ff7e5f;
+    }
+
+    .status {
+      font-size: 0.78rem;
+      color: #ffb499;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+  </style>
 </head>
 <body>
+  <main class="card">
+    <div class="tag">Birthday Edition</div>
+    <h1>Happy Birthday Priti</h1>
+    <p class="subtitle">Simple wish, accha mood, aur thoda Bhojpuri vibe</p>
 
-    <div class="hearts-container" id="hearts"></div>
-
-    <div class="card">
-        <h1>Happy Birthday Priti! 🎂</h1>
-        <p class="subtitle">To the most special person in my life ✨</p>
-
-        <!-- Priti ki exact file name from GitHub -->
-        <div class="photo-frame">
-            <img src="priti.jpg.JPG" alt="Priti">
-        </div>
-
-        <div class="message">
-            Aapki muskaan meri sabse badi khushi hai. Aaj aapka din hai, aur main dua karta hoon ki aapki zindagi hamesha khushiyon, pyaar aur kamyabi se bhari rahe. 
-            <br><br>
-            Thank you hamesha mere saath rehne ke liye! 💖
-        </div>
-
-        <button class="btn" onclick="showSurprise()">Click for a Surprise 🎁</button>
-
-        <div class="surprise-box" id="surpriseBox">
-            <div class="couple-photos">
-                <img src="Ram.jpg.JPG" alt="Ram" class="mini-photo">
-                <span class="heart-icon">❤️</span>
-                <img src="priti.jpg.JPG" alt="Priti" class="mini-photo">
-            </div>
-            <p>Har janam aur har pal, mera dil sirf aapke liye dhadakta hai. Happy Birthday once again, my love!</p>
-            <div class="signature">— Tumhara Ram 💕</div>
-        </div>
+    <div class="photo-wrap">
+      <img src="priti.jpg.JPG" alt="Priti" />
     </div>
 
-    <script>
-        function showSurprise() {
-            const box = document.getElementById('surpriseBox');
-            box.style.display = 'block';
-            createBurstHearts();
+    <div class="wish-box">
+      Janamdin ki dher saari badhai! Aaj ka din mast jaye, chehare par smile bani rahe, aur party kab mil rahi hai?
+    </div>
+
+    <section class="player">
+      <div class="player-top">
+        <div>
+          <div class="track-title">Bhojpuri Special Track</div>
+          <div class="track-sub">Tap Play to start music</div>
+        </div>
+        <button class="play-btn" id="playBtn" type="button">Play</button>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap" aria-label="Seek audio">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="time-row">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+      <div class="status" id="statusText"></div>
+
+      <!-- Repo mein song.mp3 rakhein ya neeche apna MP3 URL daalein -->
+      <audio id="bhojpuriAudio" preload="metadata">
+        <source src="song.mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+
+    <button class="note-btn" id="noteBtn" type="button">Chhota sa note dekho</button>
+
+    <div class="extra-note" id="extraNote">
+      <div class="duo">
+        <img src="Ram.jpg.JPG" alt="Ram" />
+        <span>×</span>
+        <img src="priti.jpg.JPG" alt="Priti" />
+      </div>
+      <p>Bas itna hi — acha dost/partner milna badi baat hai. — Ram</p>
+    </div>
+  </main>
+
+  <script>
+    const audio = document.getElementById('bhojpuriAudio');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressWrap = document.getElementById('progressWrap');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const statusText = document.getElementById('statusText');
+    const noteBtn = document.getElementById('noteBtn');
+    const extraNote = document.getElementById('extraNote');
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    playBtn.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          playBtn.textContent = 'Pause';
+          statusText.textContent = '';
+        } catch (err) {
+          statusText.textContent = 'Repo mein song.mp3 upload karein ya valid MP3 link lagayein.';
         }
+      } else {
+        audio.pause();
+        playBtn.textContent = 'Play';
+      }
+    });
 
-        // Background floating hearts
-        const heartsContainer = document.getElementById('hearts');
-        const heartEmojis = ['❤️', '💖', '💕', '✨', '🌸'];
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = formatTime(audio.duration);
+    });
 
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.classList.add('heart');
-            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
-            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
-            heartsContainer.appendChild(heart);
+    audio.addEventListener('timeupdate', () => {
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+      if (audio.duration) {
+        progressBar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      }
+    });
 
-            setTimeout(() => {
-                heart.remove();
-            }, 7000);
-        }
+    audio.addEventListener('ended', () => {
+      playBtn.textContent = 'Play';
+      progressBar.style.width = '0%';
+    });
 
-        setInterval(createHeart, 450);
+    progressWrap.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = progressWrap.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = ratio * audio.duration;
+    });
 
-        function createBurstHearts() {
-            for (let i = 0; i < 20; i++) {
-                setTimeout(createHeart, i * 60);
-            }
-        }
-    </script>
+    noteBtn.addEventListener('click', () => {
+      const isOpen = extraNote.style.display === 'block';
+      extraNote.style.display = isOpen ? 'none' : 'block';
+      noteBtn.textContent = isOpen ? 'Chhota sa note dekho' : 'Note chhupayein';
+    });
+  </script>
 </body>
 </html>
