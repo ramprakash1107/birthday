@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Priti</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>Happy Birthday Meri Jaan ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
@@ -20,56 +20,79 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 30px 18px;
+      padding: 36px 18px 60px;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Subtle gold dots background */
+    /* Subtle gold & burgundy dots */
     .sparkles {
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(circle, rgba(196, 154, 108, 0.35) 1.5px, transparent 1.5px),
-        radial-gradient(circle, rgba(138, 37, 37, 0.16) 1.2px, transparent 1.2px);
-      background-size: 90px 90px, 130px 130px;
+        radial-gradient(circle, rgba(196, 154, 108, 0.4) 1.6px, transparent 1.6px),
+        radial-gradient(circle, rgba(138, 36, 36, 0.18) 1.2px, transparent 1.2px);
+      background-size: 85px 85px, 125px 125px;
       background-position: 10px 20px, 45px 60px;
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     .wrapper {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 400px;
+      max-width: 440px;
       text-align: center;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8a2424;
+      font-weight: 600;
+      margin-bottom: 8px;
     }
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
-      font-weight: 600;
+      font-size: 2.35rem;
+      font-weight: 700;
       line-height: 1.15;
       color: #1c1614;
+      margin-bottom: 6px;
+    }
+
+    .jaan-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #8a2424;
       margin-bottom: 10px;
     }
 
     .hint {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #7c6f65;
-      letter-spacing: 0.03em;
-      margin-bottom: 42px;
-      transition: opacity 0.3s ease;
+      margin-bottom: 24px;
     }
 
     /* Envelope Stage */
+    .envelope-wrap {
+      padding-top: 20px;
+      transition: padding-top 0.65s ease;
+    }
+
+    .envelope-wrap.is-open {
+      padding-top: 150px;
+    }
+
     .envelope-stage {
       position: relative;
       width: 320px;
-      height: 230px;
-      margin: 0 auto 28px;
+      height: 225px;
+      margin: 0 auto 24px;
       cursor: pointer;
       perspective: 1000px;
     }
@@ -79,10 +102,9 @@
       inset: 0;
       background: #8a2424;
       border-radius: 6px 6px 10px 10px;
-      box-shadow: 0 22px 45px rgba(58, 28, 20, 0.18);
+      box-shadow: 0 22px 45px rgba(58, 28, 20, 0.2);
     }
 
-    /* Ribbon accents */
     .ribbon-left,
     .ribbon-right {
       position: absolute;
@@ -94,15 +116,15 @@
     }
 
     .ribbon-left {
-      left: -26px;
+      left: -24px;
       bottom: 62px;
       transform: rotate(-18deg);
       border-radius: 2px;
     }
 
     .ribbon-right {
-      right: 36px;
-      bottom: -22px;
+      right: 34px;
+      bottom: -20px;
       transform: rotate(32deg);
       border-radius: 2px;
     }
@@ -113,13 +135,13 @@
       left: 16px;
       right: 16px;
       bottom: 12px;
-      height: 205px;
+      height: 200px;
       background: #fffdf9;
       border: 1px solid #e6ddd0;
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 16px 16px 14px;
       z-index: 2;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
       transform: translateY(0);
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), height 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
@@ -129,18 +151,19 @@
     }
 
     .envelope-stage.open .letter-card {
-      transform: translateY(-135px);
-      height: 310px;
+      transform: translateY(-138px);
+      height: 315px;
     }
 
     .polaroid {
-      width: 112px;
+      width: 118px;
       background: #fff;
       padding: 6px 6px 14px;
       border: 1px solid #e5ddd2;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-shrink: 0;
+      transform: rotate(-2deg);
     }
 
     .polaroid img {
@@ -149,6 +172,15 @@
       object-fit: cover;
       display: block;
       background: #ece5db;
+    }
+
+    .letter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #8a2424;
+      margin-bottom: 6px;
+      opacity: 0;
+      transition: opacity 0.4s ease 0.2s;
     }
 
     .letter-text {
@@ -161,6 +193,7 @@
       transition: opacity 0.45s ease 0.25s, transform 0.45s ease 0.25s;
     }
 
+    .envelope-stage.open .letter-title,
     .envelope-stage.open .letter-text,
     .envelope-stage.open .sender-row {
       opacity: 1;
@@ -187,7 +220,7 @@
       border: 1.5px solid #8a2424;
     }
 
-    /* Envelope Front Flap Pockets */
+    /* Envelope Front */
     .envelope-front {
       position: absolute;
       inset: 0;
@@ -220,13 +253,12 @@
       filter: drop-shadow(0 -2px 3px rgba(0, 0, 0, 0.05));
     }
 
-    /* Top Opening Flap */
     .flap {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 132px;
+      height: 130px;
       background: #8a2424;
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
@@ -241,11 +273,10 @@
       z-index: 1;
     }
 
-    /* Wax Seal */
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 102px;
+      top: 100px;
       transform: translateX(-50%);
       width: 54px;
       height: 54px;
@@ -260,29 +291,28 @@
       font-family: 'Playfair Display', serif;
       font-style: italic;
       font-size: 1.05rem;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      transition: transform 0.35s ease, top 0.35s ease;
       border: 2px solid rgba(255, 220, 200, 0.22);
     }
 
     .envelope-stage.open .wax-seal {
-      transform: translateX(-50%) scale(0.85);
+      transform: translateX(-50%) scale(0.84);
       top: 118px;
     }
 
-    /* Spacer when open so button doesn't overlap */
     .toggle-btn {
       background: #8a2424;
       color: #fffaf4;
       border: none;
-      padding: 11px 24px;
+      padding: 12px 26px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
       cursor: pointer;
       font-family: 'Plus Jakarta Sans', sans-serif;
       box-shadow: 0 8px 20px rgba(138, 36, 36, 0.22);
       transition: transform 0.2s, opacity 0.2s;
-      margin-top: 16px;
+      margin-bottom: 34px;
     }
 
     .toggle-btn:hover {
@@ -290,14 +320,116 @@
       transform: translateY(-1px);
     }
 
-    /* Give extra room above when opened */
-    .envelope-wrap {
-      padding-top: 18px;
-      transition: padding-top 0.65s ease;
+    /* Multi-photo Memories Section below */
+    .memories {
+      display: none;
+      animation: fadeUp 0.8s ease;
+      text-align: center;
     }
 
-    .envelope-wrap.is-open {
-      padding-top: 145px;
+    .memories.show {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #1c1614;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: #7c6f65;
+      margin-bottom: 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .g-card {
+      background: #fff;
+      padding: 8px 8px 16px;
+      border: 1px solid #e4dbce;
+      box-shadow: 0 10px 22px rgba(31, 26, 23, 0.08);
+    }
+
+    .g-card.left {
+      transform: rotate(-2.5deg);
+    }
+
+    .g-card.right {
+      transform: rotate(2.5deg);
+    }
+
+    .g-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .g-card span {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #8a2424;
+    }
+
+    .duo-banner {
+      background: #fffdf9;
+      border: 1px solid #e4dbce;
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 24px rgba(31, 26, 23, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .duo-pics {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .duo-pics img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #8a2424;
+    }
+
+    .duo-heart {
+      font-size: 1.4rem;
+      color: #8a2424;
+    }
+
+    .duo-banner p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #463c35;
+    }
+
+    .sign {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #8a2424;
     }
   </style>
 </head>
@@ -305,8 +437,10 @@
   <div class="sparkles"></div>
 
   <main class="wrapper">
+    <div class="kicker">For Someone Special</div>
     <h1>Happy Birthday<br />Priti</h1>
-    <p class="hint" id="hintText">Tap to open</p>
+    <div class="jaan-sub">Meri Jaan ❤️</div>
+    <p class="hint" id="hintText">Lifafe par tap karke kholo</p>
 
     <div class="envelope-wrap" id="envelopeWrap">
       <div class="envelope-stage" id="envelopeStage" role="button" tabindex="0" aria-label="Open birthday envelope">
@@ -319,12 +453,13 @@
           <div class="polaroid">
             <img src="priti.jpg.JPG" alt="Priti" />
           </div>
+          <div class="letter-title">Meri Jaan,</div>
           <p class="letter-text">
-            Aaj ka din achha, sukoon bhara aur yaadgaar rahe. Hamesha khush raho aur muskurati raho.
+            Aapki muskaan meri sabse badi khushi hai. Aaj aapka din hai — hamesha khush raho, healthy raho, aur aise hi mere saath rehna.
           </p>
           <div class="sender-row">
             <img src="Ram.jpg.JPG" alt="Ram" />
-            <span>From Ram</span>
+            <span>Tumhara Ram</span>
           </div>
         </div>
 
@@ -335,15 +470,41 @@
           <div class="pocket-bottom"></div>
         </div>
 
-        <!-- Top flap -->
         <div class="flap"></div>
-
-        <!-- Red wax seal -->
         <div class="wax-seal">P</div>
       </div>
     </div>
 
     <button class="toggle-btn" id="toggleBtn" type="button">Open Envelope</button>
+
+    <!-- Extra Multi-Photo Section revealed on open -->
+    <section class="memories" id="memoriesSection">
+      <h2 class="section-heading">Always My Favourite</h2>
+      <p class="section-sub">Chhota sa gallery sirf aapke liye, meri jaan</p>
+
+      <div class="gallery">
+        <div class="g-card left">
+          <img src="priti.jpg.JPG" alt="Priti" />
+          <span>Meri Jaan</span>
+        </div>
+        <div class="g-card right">
+          <img src="Ram.jpg.JPG" alt="Ram" />
+          <span>Tumhara Ram</span>
+        </div>
+      </div>
+
+      <div class="duo-banner">
+        <div class="duo-pics">
+          <img src="Ram.jpg.JPG" alt="Ram" />
+          <span class="duo-heart">❤️</span>
+          <img src="priti.jpg.JPG" alt="Priti" />
+        </div>
+        <p>
+          Janamdin ki dher saari badhai, meri jaan. Har pal aapke saath bitana mere liye sabse khaas hai.
+        </p>
+        <div class="sign">— Hamesha Tumhara, Ram</div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -351,12 +512,14 @@
     const wrap = document.getElementById('envelopeWrap');
     const btn = document.getElementById('toggleBtn');
     const hint = document.getElementById('hintText');
+    const memories = document.getElementById('memoriesSection');
 
     function toggleEnvelope() {
       const isOpen = stage.classList.toggle('open');
       wrap.classList.toggle('is-open', isOpen);
+      memories.classList.toggle('show', isOpen);
       btn.textContent = isOpen ? 'Close Envelope' : 'Open Envelope';
-      hint.textContent = isOpen ? 'Tap to close' : 'Tap to open';
+      hint.textContent = isOpen ? 'Neeche scroll karke photos dekho' : 'Lifafe par tap karke kholo';
     }
 
     stage.addEventListener('click', toggleEnvelope);
